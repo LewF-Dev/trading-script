@@ -1,0 +1,99 @@
+{
+  "title": "Trading Engine",
+  "uid": "trading-engine-v1",
+  "schemaVersion": 38,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Daily PnL (USD)",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "engine_daily_pnl_usd",
+          "legendFormat": "Daily PnL"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "thresholds": {
+            "steps": [
+              {"color": "red", "value": -2000},
+              {"color": "yellow", "value": 0},
+              {"color": "green", "value": 500}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Portfolio Equity (USD)",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "engine_portfolio_equity_usd", "legendFormat": "Equity"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Drawdown (%)",
+      "type": "gauge",
+      "targets": [
+        {"expr": "engine_drawdown_pct * 100", "legendFormat": "Drawdown"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 10,
+          "thresholds": {
+            "steps": [
+              {"color": "green", "value": 0},
+              {"color": "yellow", "value": 3},
+              {"color": "red", "value": 5}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Alert Processing Latency (p99)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.99, rate(engine_cycle_latency_seconds_bucket[5m]))",
+          "legendFormat": "p99 latency"
+        }
+      ],
+      "fieldConfig": {"defaults": {"unit": "s"}}
+    },
+    {
+      "id": 5,
+      "title": "Alerts Received vs Rejected",
+      "type": "timeseries",
+      "targets": [
+        {"expr": "rate(alerts_received_total[5m])", "legendFormat": "Received/s"},
+        {"expr": "rate(alerts_rejected_total[5m])", "legendFormat": "Rejected/s"}
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Fills by Mode",
+      "type": "stat",
+      "targets": [
+        {"expr": "engine_fills_total", "legendFormat": "{{mode}}"}
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Current Regime",
+      "type": "stat",
+      "targets": [
+        {"expr": "engine_regime", "legendFormat": "{{regime}}"}
+      ]
+    }
+  ],
+  "time": {"from": "now-6h", "to": "now"},
+  "refresh": "30s"
+}

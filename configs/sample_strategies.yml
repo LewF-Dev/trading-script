@@ -1,0 +1,62 @@
+# Sample strategy configurations with annotated parameter explanations.
+# Copy relevant sections into paper.yml or production.yml.
+
+# --- Trend Following ---
+# Best in: TRENDING regime (ADX > 25, clear EMA alignment)
+# Stop: 2× ATR below/above entry — wide enough to survive normal pullbacks
+# Target: 4× ATR (2:1 R:R minimum)
+trend_following_aggressive:
+  enabled: true
+  min_confidence: 0.65
+  adx_threshold: 28.0             # higher threshold = only strong trends
+  atr_stop_multiplier: 2.0
+  risk_reward_ratio: 2.5
+  risk_pct: 0.005
+
+trend_following_conservative:
+  enabled: true
+  min_confidence: 0.70
+  adx_threshold: 30.0
+  atr_stop_multiplier: 2.5        # wider stop = fewer stop-outs
+  risk_reward_ratio: 3.0
+  risk_pct: 0.003                 # smaller size = lower per-trade risk
+
+# --- Mean Reversion ---
+# Best in: RANGING regime (ADX < 20, BB width compressed)
+# Stop: 1–1.5× ATR — tight because we're fading, not following
+# Target: EMA slow (mean) or 1.5× ATR
+mean_reversion_standard:
+  enabled: true
+  min_confidence: 0.55
+  atr_stop_multiplier: 1.25
+  risk_reward_ratio: 1.5
+  bb_width_threshold: 0.05        # only trade when bands are compressed
+  risk_pct: 0.004
+
+mean_reversion_tight:
+  enabled: true
+  min_confidence: 0.60
+  atr_stop_multiplier: 1.0        # very tight stop — high precision required
+  risk_reward_ratio: 1.5
+  bb_width_threshold: 0.03
+  risk_pct: 0.003
+
+# --- Breakout ---
+# Best in: TRENDING or HIGH_VOLATILITY regime with volume confirmation
+# Stop: 1× ATR below breakout level
+# Target: 2.5× ATR extension
+breakout_standard:
+  enabled: true
+  min_confidence: 0.60
+  atr_stop_multiplier: 1.0
+  atr_target_multiplier: 2.5
+  volume_threshold: 1.5           # require 1.5× average volume
+  risk_pct: 0.004
+
+breakout_high_conviction:
+  enabled: true
+  min_confidence: 0.75            # only very high-confidence breakouts
+  atr_stop_multiplier: 0.8
+  atr_target_multiplier: 3.0
+  volume_threshold: 2.0           # require 2× average volume
+  risk_pct: 0.005

@@ -1,0 +1,75 @@
+# Paper trading configuration
+# Safe defaults for testing without real capital at risk.
+
+initial_equity: 100000.0
+log_level: DEBUG
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+risk:
+  max_daily_loss_pct: 0.02        # 2% equity
+  max_weekly_loss_pct: 0.05       # 5% equity
+  max_single_trade_loss_pct: 0.005  # 0.5% equity
+  max_long_exposure_pct: 0.25     # 25% equity
+  max_short_exposure_pct: 0.25    # 25% equity
+  min_risk_reward: 1.5
+
+regime:
+  adx_trend_threshold: 25.0
+  adx_range_threshold: 20.0
+  bb_width_volatile: 0.08
+  bb_width_illiquid: 0.01
+  volume_illiquid: 0.3
+  confirmation_bars: 3
+
+allocation:
+  mode: equal                     # equal | performance | regime
+  max_risk_per_trade_pct: 0.005
+  total_risk_budget_pct: 0.02
+
+strategies:
+  trend_following:
+    enabled: true
+    min_confidence: 0.55
+    adx_threshold: 25.0
+    atr_stop_multiplier: 2.0
+    risk_reward_ratio: 2.0
+    risk_pct: 0.005
+    max_consecutive_losses: 10
+    min_expectancy: -0.01
+
+  mean_reversion:
+    enabled: true
+    min_confidence: 0.55
+    atr_stop_multiplier: 1.25
+    risk_reward_ratio: 1.5
+    bb_width_threshold: 0.05
+    risk_pct: 0.004
+    max_consecutive_losses: 10
+    min_expectancy: -0.01
+
+  breakout:
+    enabled: true
+    min_confidence: 0.60
+    atr_stop_multiplier: 1.0
+    atr_target_multiplier: 2.5
+    volume_threshold: 1.5
+    risk_pct: 0.004
+    max_consecutive_losses: 10
+    min_expectancy: -0.01
+
+execution:
+  mode: paper
+  slippage_bps: 2.0
+  commission_pct: 0.001
+  timeout_s: 5.0
+
+self_refine:
+  enabled: true
+  min_trades_before_optimize: 50
+  optimize_every_n_trades: 25
+  max_param_change_pct: 0.20
+  optuna_trials: 30
+  anomaly_z_threshold: 2.5
